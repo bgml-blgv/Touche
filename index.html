@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOUCHÉ by Hari Dzhinov — Луксозно фризьорско ателие · Лозенец, София</title>
+<meta name="description" content="TOUCHÉ by Hari Dzhinov — луксозно ателие за коса в Лозенец, София. Подстрижки, балаяж, стилизиране и трансформации. Повече от прическа — изявление.">
+<meta name="theme-color" content="#F4EFE8">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:site_name" content="TOUCHÉ by Hari Dzhinov">
+<meta property="og:title" content="TOUCHÉ — Повече от прическа. Изявление.">
+<meta property="og:description" content="Луксозно фризьорско ателие в Лозенец, София.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOUCHÉ — Повече от прическа. Изявление.">
+<meta name="twitter:description" content="Луксозно фризьорско ателие в Лозенец, София.">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- SEO: structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "TOUCHÉ by Hari Dzhinov",
+  "image": "",
+  "description": "Луксозно фризьорско ателие за жени в Лозенец, София.",
+  "priceRange": "$$$",
+  "areaServed": "София",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Лозенец, София",
+    "addressCountry": "BG"
+  },
+  "makesOffer": [
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Дамски подстрижки"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Луксозно боядисване"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Балаяж"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Стилизиране"}},
+    {"@type": "Offer","itemOffered": {"@type": "Service","name": "Терапии за коса"}}
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   TOUCHÉ — Beyond the Mirror
+   Tokens
+   ============================================================ */
+:root{
+  --bg:        #F4EFE8;   /* warm ivory */
+  --bg-2:      #FBF8F2;   /* porcelain  */
+  --cream:     #ECE3D6;
+  --champagne: #C9A977;
+  --champ-soft:#E7D8BC;
+  --glow:      #FFFCF4;   /* LED light  */
+  --ink:       #211C17;   /* warm near-black */
+  --ink-soft:  #4A4239;
+  --muted:     #9B8F7F;
+  --line:      rgba(33,28,23,.14);
+
+  --ff-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --ff-sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-soft: cubic-bezier(.4,0,.1,1);
+
+  /* scroll-driven (set by JS) */
+  --zoom: 1;
+  --spread01: 0;
+  --beyondOp: 0;
+  --beyondScale: .72;
+  --uiOp: 1;
+  --uiY: 0px;
+  --mirrorOp: 1;
+  --thrOp: 0;
+  --thrY: 26px;
+  --glowP: 0;
+  --mx: 0;
+  --my: 0;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{
+  font-family:var(--ff-sans);
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+::selection{background:var(--champ-soft);color:var(--ink)}
+
+/* film grain + ambient field over everything */
+.field{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, var(--bg-2) 0%, var(--bg) 46%, var(--cream) 100%);
+}
+.grain{
+  position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* soft light that follows the cursor */
+.cursor-glow{
+  position:fixed; top:0; left:0; z-index:1; width:520px; height:520px;
+  margin:-260px 0 0 -260px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(255,252,244,.55) 0%, rgba(255,252,244,0) 60%);
+  mix-blend-mode:screen; opacity:0; transition:opacity .6s ease;
+  transform:translate(var(--cgx,50vw), var(--cgy,40vh));
+  will-change:transform;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:40;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:34px clamp(22px,4vw,64px);
+  opacity:var(--uiOp);
+  transition:opacity .4s linear;
+}
+.brand{ display:flex; flex-direction:column; line-height:1; }
+.brand__name{
+  font-family:var(--ff-display); font-weight:500;
+  font-size:clamp(22px,2vw,29px); letter-spacing:.16em; padding-left:.16em;
+}
+.brand__sub{
+  margin-top:7px; font-size:9.5px; font-weight:400; letter-spacing:.42em;
+  color:var(--muted); text-transform:uppercase; padding-left:.2em;
+}
+.nav{ display:flex; gap:clamp(20px,3vw,46px); }
+.nav a{
+  position:relative; font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--ink-soft); font-weight:400; padding:6px 0;
+}
+.nav a::after{
+  content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--ink); transition:width .45s var(--ease);
+}
+.nav a:hover::after, .nav a[aria-current="page"]::after{ width:100%; }
+.nav a[aria-current="page"]{ color:var(--ink); }
+
+.btn{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:inline-flex; align-items:center; gap:12px;
+  padding:14px 26px; border:1px solid var(--line); border-radius:999px;
+  font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink);
+  background:transparent; cursor:pointer;
+  transition:border-color .5s var(--ease), color .5s var(--ease), transform .5s var(--ease);
+}
+.btn__dot{ width:5px; height:5px; border-radius:50%; background:var(--champagne);
+  transition:transform .5s var(--ease); }
+.btn::before{
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background:linear-gradient(120deg, var(--champ-soft), var(--glow));
+  transform:scaleX(0); transform-origin:left; transition:transform .55s var(--ease);
+}
+.btn:hover{ border-color:transparent; }
+.btn:hover::before{ transform:scaleX(1); }
+.btn:hover .btn__dot{ transform:translateX(8px); }
+
+/* ============================================================
+   Stage (scroll-pinned camera)
+   ============================================================ */
+.experience{ position:relative; height:360vh; z-index:2; }
+.stage{
+  position:sticky; top:0; height:100vh; overflow:hidden;
+  display:grid; place-items:center;
+  contain:layout paint;
+}
+
+.scene{
+  position:relative; width:100%; height:100%;
+  display:grid; place-items:center;
+  transform:scale(var(--zoom));
+  transform-origin:50% 46%;
+  will-change:transform;
+}
+
+/* ambient room glow behind everything */
+.ambient{
+  position:absolute; width:78vw; height:78vh; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,252,244,.9) 0%, rgba(255,250,240,.35) 38%, rgba(255,250,240,0) 70%);
+  filter:blur(8px);
+  opacity:calc(.65 + var(--glowP)*.35);
+}
+
+/* the interior you enter — revealed during the walk-through */
+.beyond{
+  position:absolute; inset:0; display:grid; place-items:center;
+  opacity:var(--beyondOp);
+  transform:scale(var(--beyondScale));
+  will-change:transform,opacity;
+}
+.beyond__room{
+  position:absolute; width:120vw; height:120vh;
+  background:
+    radial-gradient(60% 50% at 50% 30%, rgba(255,253,247,1) 0%, rgba(250,244,234,.8) 40%, rgba(240,231,218,.4) 70%, rgba(236,227,214,0) 100%),
+    linear-gradient(180deg, #FCF8F1 0%, #F3ECE0 60%, #E9DECD 100%);
+}
+.beyond__window{
+  position:absolute; top:16%; left:50%; transform:translateX(-50%);
+  width:34vw; height:48vh; border-radius:200px 200px 24px 24px;
+  background:linear-gradient(180deg,#F4F4EB 0%, #E9EEE1 42%, #EFEBDE 72%, #F6F0E4 100%);
+  box-shadow:0 0 140px 40px rgba(255,253,246,.85), inset 0 0 0 1px rgba(60,52,40,.12);
+  opacity:.92;
+}
+.beyond__green{
+  position:absolute; top:24%; left:50%; transform:translateX(-50%);
+  width:30vw; height:30vh; border-radius:50%;
+  background:radial-gradient(circle, rgba(150,168,128,.45), rgba(150,168,128,0) 65%);
+  filter:blur(26px);
+}
+.beyond__floor{
+  position:absolute; bottom:0; left:0; right:0; height:34vh;
+  background:linear-gradient(180deg, rgba(255,253,247,0), rgba(245,238,228,.9));
+}
+
+/* ============================================================
+   Mirrors — the signature portals
+   ============================================================ */
+.mirrors{
+  position:relative; display:flex; gap:18px; align-items:center;
+  height:78vh;
+}
+.mirror{
+  position:relative; height:100%; aspect-ratio:0.46;
+  opacity:var(--mirrorOp);
+  will-change:transform,opacity;
+  transition:opacity .2s linear;
+}
+.mirror--l{ transform:translateX(calc(var(--spread01) * -26vw)); }
+.mirror--r{ transform:translateX(calc(var(--spread01) *  26vw)); }
+
+.mirror__inner{
+  position:relative; width:100%; height:100%; border-radius:999px;
+  /* parallax + idle */
+  transform:translate3d(calc(var(--mx)*8px), calc(var(--my)*8px), 0);
+  will-change:transform;
+}
+
+/* outer ambient bloom cast on the wall */
+.mirror__inner::before{
+  content:""; position:absolute; inset:-14% -22%; border-radius:999px; z-index:-1;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,251,242,.85), rgba(255,251,242,0) 70%);
+  filter:blur(28px);
+  opacity:calc(.7 + var(--glowP)*.4);
+  animation:breathe 7s var(--ease-soft) infinite;
+}
+
+/* the glass + reflected interior (rendered as light & architecture, not photographed) */
+.glass{
+  position:absolute; inset:0; border-radius:999px; overflow:hidden;
+  background:linear-gradient(178deg,#FDFAF4 0%, #F6EFE3 46%, #EFE4D2 78%, #EADCC6 100%);
+  box-shadow:
+    inset 0 0 70px rgba(255,250,238,.95),
+    inset 0 1px 0 rgba(255,255,255,.8);
+}
+/* soft ceiling light pooling at the top */
+.g-arch{
+  position:absolute; top:-6%; left:50%; transform:translateX(-50%);
+  width:86%; height:46%; border-radius:0 0 50% 50%/0 0 100% 100%;
+  background:radial-gradient(60% 100% at 50% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%);
+}
+/* two thin ceiling LED strips, converging for depth */
+.g-led{
+  position:absolute; top:8%; left:50%; width:2px; height:34%; transform-origin:top center;
+  background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,0));
+  filter:blur(.4px); box-shadow:0 0 18px 3px rgba(255,253,245,.85);
+}
+.mirror--l .g-led{ transform:translateX(-50%) rotate(7deg); }
+.mirror--l .g-led2{ transform:translateX(-50%) rotate(-3deg); height:28%; opacity:.6; }
+.mirror--r .g-led{ transform:translateX(-50%) rotate(-7deg); }
+.mirror--r .g-led2{ transform:translateX(-50%) rotate(3deg); height:28%; opacity:.6; }
+/* greenery glow beyond the window */
+.g-green{
+  position:absolute; top:30%; width:46%; height:30%; border-radius:50%;
+  background:radial-gradient(circle, rgba(158,172,132,.5), rgba(158,172,132,0) 66%);
+  filter:blur(16px);
+}
+.mirror--l .g-green{ right:6%; }
+.mirror--r .g-green{ left:6%; }
+/* tall arched opening — warm daylight pouring in, greenery beyond */
+.g-window{
+  position:absolute; top:26%; width:42%; height:40%; border-radius:140px 140px 8px 8px;
+  background:
+    linear-gradient(180deg, rgba(255,252,244,.0) 0%, rgba(255,250,240,.0) 46%, rgba(244,239,228,.55) 100%),
+    linear-gradient(180deg,#FBF7EE 0%, #F4F2E6 34%, #EEEFE0 62%, #F6F1E6 100%);
+  box-shadow:0 0 54px 16px rgba(255,252,244,.55), inset 0 0 0 1px rgba(74,64,48,.14);
+}
+.mirror--l .g-window{ right:9%; }
+.mirror--r .g-window{ left:9%; }
+/* a single slender glazing bar — suggestion of a window, not a literal grid */
+.g-window::before{ content:""; position:absolute; left:50%; top:14%; bottom:6%; width:1px;
+  background:linear-gradient(180deg, rgba(74,64,48,.0), rgba(74,64,48,.20) 30%, rgba(74,64,48,.10)); }
+/* slim sill line, barely there */
+.g-window::after{ content:""; position:absolute; bottom:0; left:4%; right:4%; height:1px;
+  background:rgba(74,64,48,.16); }
+/* warm marble styling counter — grounded, with a soft contact shadow */
+.g-console{
+  position:absolute; bottom:25%; left:12%; right:12%; height:1.4%;
+  background:linear-gradient(180deg,#5b4f40,#3a3026);
+  border-radius:2px; opacity:.78;
+  box-shadow:
+    0 -1px 0 0 rgba(255,250,240,.5),
+    0 14px 26px rgba(40,32,24,.16),
+    0 28px 30px -10px rgba(40,32,24,.10);
+}
+/* faint reflection of the counter on the floor below */
+.g-console::after{ content:""; position:absolute; top:180%; left:6%; right:6%; height:60%;
+  background:linear-gradient(180deg, rgba(58,48,38,.10), rgba(58,48,38,0)); filter:blur(2px); }
+/* a thin, elegant plant — the olive branch motif */
+.g-plant{ position:absolute; bottom:28.6%; width:1.4px; height:14%;
+  background:linear-gradient(180deg, rgba(86,78,60,.55), rgba(86,78,60,.2)); }
+.g-plant::after{ content:""; position:absolute; top:-46%; left:50%; transform:translateX(-50%);
+  width:120%; height:120%; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle, rgba(150,166,126,.55), rgba(150,166,126,0) 68%); filter:blur(4px); }
+.mirror--l .g-plant{ left:20%; }
+.mirror--r .g-plant{ right:20%; }
+/* glossy floor + faint vertical window reflection */
+.g-floor{
+  position:absolute; bottom:0; left:0; right:0; height:26%;
+  background:
+    linear-gradient(180deg, rgba(255,253,247,0), rgba(249,243,233,.95)),
+    radial-gradient(40% 100% at 50% 0%, rgba(233,238,226,.5), rgba(233,238,226,0) 70%);
+}
+/* dust motes in the light */
+.mote{ position:absolute; width:4px; height:4px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0));
+  filter:blur(.5px); animation:float linear infinite; }
+/* interior depth vignette */
+.glass::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(80% 74% at 50% 40%, rgba(0,0,0,0) 50%, rgba(46,36,26,.14) 100%);
+}
+
+/* the bright LED rim */
+.rim{
+  position:absolute; inset:0; border-radius:999px; pointer-events:none;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255,252,245,.95),
+    inset 0 0 22px 2px rgba(255,250,238,.85),
+    0 0 0 1px rgba(255,255,255,.4),
+    0 0 40px 4px rgba(255,250,238,calc(.45 + var(--glowP)*.4)),
+    0 0 110px 18px rgba(255,249,235,calc(.30 + var(--glowP)*.45));
+  animation:rimpulse 7s var(--ease-soft) infinite;
+}
+/* glass sheen + travelling shimmer */
+.sheen{
+  position:absolute; inset:0; border-radius:999px; pointer-events:none; overflow:hidden;
+}
+.sheen::before{ /* static top-left highlight */
+  content:""; position:absolute; top:-10%; left:-10%; width:70%; height:55%;
+  border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,255,255,.5), rgba(255,255,255,0));
+}
+.sheen::after{ /* diagonal travelling shimmer */
+  content:""; position:absolute; top:-60%; left:-40%; width:60%; height:220%;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0));
+  animation:shimmer 7.5s var(--ease-soft) infinite;
+}
+.mirror--r .sheen::after{ animation-delay:1.4s; }
+
+/* rotating seal at the seam */
+.seal{
+  position:absolute; left:50%; top:43%; transform:translate(-50%,-50%);
+  width:118px; height:118px; z-index:5;
+  opacity:var(--uiOp);
+  transition:opacity .4s linear;
+}
+.seal__svg{ width:100%; height:100%; animation:spin 44s linear infinite; }
+.seal__text{ font-family:var(--ff-sans); font-size:11.4px; letter-spacing:.18em;
+  fill:var(--ink-soft); text-transform:uppercase; }
+.seal__mark{
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-family:var(--ff-display); font-style:italic; font-size:30px; color:var(--ink);
+}
+
+/* floor reflection of the lit mirrors */
+.floor{
+  position:absolute; left:50%; bottom:-2vh; transform:translateX(-50%);
+  width:60vw; height:22vh; display:flex; gap:18px; justify-content:center;
+  pointer-events:none; opacity:calc(.5 + var(--glowP)*.2);
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 80%);
+          mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 80%);
+}
+.floor__g{
+  width:34vh; max-width:24vw; height:100%; border-radius:50%;
+  background:radial-gradient(60% 100% at 50% 0%, rgba(255,250,238,.85), rgba(255,250,238,0) 70%);
+  filter:blur(10px);
+}
+
+/* ============================================================
+   Overlay UI (editorial text — fades as you dolly in)
+   ============================================================ */
+.overlay{
+  position:absolute; inset:0; z-index:8; pointer-events:none;
+  opacity:var(--uiOp); transform:translateY(var(--uiY));
+}
+.overlay > *{ pointer-events:auto; }
+
+.loc{
+  position:absolute; left:clamp(22px,4vw,64px); top:38%;
+  display:flex; flex-direction:column; gap:8px;
+  font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:var(--ink-soft);
+}
+.loc span:last-child{ color:var(--muted); }
+
+.services{
+  position:absolute; right:clamp(22px,4vw,64px); top:40%;
+  display:flex; flex-direction:column; align-items:flex-end; gap:14px;
+  font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-soft);
+}
+.services span{ position:relative; transition:color .4s var(--ease); cursor:default; }
+.services span::before{
+  content:""; position:absolute; right:calc(100% + 12px); top:50%; width:0; height:1px;
+  background:var(--champagne); transition:width .45s var(--ease);
+}
+.services span:hover{ color:var(--ink); }
+.services span:hover::before{ width:22px; }
+
+.headline{
+  position:absolute; left:clamp(22px,4vw,64px); bottom:clamp(96px,15vh,168px);
+  max-width:42vw;
+}
+.headline h1{
+  font-family:var(--ff-display); font-weight:500;
+  font-size:clamp(32px,4.5vw,68px); line-height:1.0; letter-spacing:-.005em;
+  color:var(--ink); text-transform:uppercase;
+}
+.headline h1 em{ font-style:italic; font-weight:400; }
+.headline p{
+  margin-top:24px; max-width:30ch;
+  font-size:12px; letter-spacing:.24em; line-height:2; text-transform:uppercase; color:var(--muted);
+}
+
+.scrollcue{
+  position:absolute; left:50%; bottom:36px; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+  font-size:10px; letter-spacing:.34em; text-transform:uppercase; color:var(--muted);
+}
+.scrollcue__line{ width:1px; height:46px; background:linear-gradient(var(--line), transparent);
+  position:relative; overflow:hidden; }
+.scrollcue__line::after{
+  content:""; position:absolute; top:-50%; left:0; width:100%; height:50%;
+  background:linear-gradient(var(--ink), transparent); animation:drip 2.4s var(--ease-soft) infinite;
+}
+
+/* ============================================================
+   Threshold — the arrival inside (climax of the walk-through)
+   ============================================================ */
+.threshold{
+  position:fixed; inset:0; z-index:30; display:grid; place-items:center;
+  text-align:center; pointer-events:none;
+  opacity:var(--thrOp);
+}
+.threshold.is-live{ pointer-events:auto; }
+.threshold__in{ transform:translateY(var(--thrY)); display:flex; flex-direction:column; align-items:center; }
+.threshold__eyebrow{ font-size:11px; letter-spacing:.5em; text-transform:uppercase; color:var(--muted); }
+.threshold__mark{
+  font-family:var(--ff-display); font-weight:500; letter-spacing:.14em;
+  font-size:clamp(54px,9vw,150px); margin:18px 0 8px; padding-left:.14em; color:var(--ink);
+}
+.threshold__sub{ font-size:11px; letter-spacing:.36em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:38px; }
+.threshold .btn{ background:rgba(255,255,255,.4); }
+
+/* ============================================================
+   Intro reveal (page load)
+   ============================================================ */
+.reveal{ opacity:0; transform:translateY(22px); filter:blur(8px);
+  transition:opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease);
+  transition-delay:var(--d,0s); }
+.is-loaded .reveal{ opacity:1; transform:none; filter:none; }
+
+/* mirrors ignite */
+.mirror__inner{ opacity:0; transform:scale(.94); }
+.is-loaded .mirror__inner{ opacity:1; transform:none;
+  transition:opacity 1.3s var(--ease), transform 1.4s var(--ease); transition-delay:var(--d,0s); }
+.is-loaded .mirror--l .mirror__inner{ --d:.25s; }
+.is-loaded .mirror--r .mirror__inner{ --d:.42s; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:900px){
+  .nav{ display:none; }
+  .site-header{ padding:24px; }
+  .brand__name{ font-size:22px; }
+  .mirrors{ height:54vh; gap:12px; }
+  .mirror{ aspect-ratio:0.46; }
+  .loc{ top:auto; bottom:auto; top:13%; font-size:9.5px; letter-spacing:.26em; left:clamp(22px,5vw,32px); }
+  /* services become a quiet centred row pinned to the very bottom */
+  .services{
+    top:auto; right:auto; left:0; right:0; bottom:5vh;
+    flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center;
+    gap:6px 18px; padding:0 30px; font-size:9px; letter-spacing:.24em;
+  }
+  .services span::before{ display:none; }
+  /* headline sits in its own band above the services row */
+  .headline{ left:0; right:0; bottom:16vh; max-width:none; text-align:center; padding:0 24px; }
+  .headline h1{ font-size:clamp(28px,8.5vw,44px); }
+  .headline p{ margin:16px auto 0; max-width:34ch; font-size:10.5px; letter-spacing:.2em; line-height:1.9; }
+  .mirror--l{ transform:translateX(calc(var(--spread01) * -42vw)); }
+  .mirror--r{ transform:translateX(calc(var(--spread01) *  42vw)); }
+  .experience{ height:300vh; }
+  .seal{ width:78px; height:78px; }
+  .seal__mark{ font-size:20px; }
+  .scrollcue{ display:none; }
+}
+@media (max-width:560px){
+  .loc{ left:22px; }
+  .floor{ width:90vw; }
+}
+
+/* ============================================================
+   Reduced motion — keep it still and elegant
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; }
+  .reveal{ transition-duration:.4s; }
+  .experience{ height:100vh; }
+  .stage{ position:relative; }
+  .threshold{ display:none; }
+  .scrollcue{ display:none; }
+}
+
+/* keyboard focus */
+:focus-visible{ outline:1.5px solid var(--ink); outline-offset:4px; border-radius:2px; }
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+@keyframes breathe{ 0%,100%{ opacity:.7; } 50%{ opacity:.92; } }
+@keyframes rimpulse{ 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.08); } }
+@keyframes shimmer{ 0%{ transform:translateX(-120%) rotate(18deg); } 22%,100%{ transform:translateX(420%) rotate(18deg); } }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@keyframes float{
+  0%{ transform:translateY(10px); opacity:0; }
+  20%{ opacity:.9; }
+  80%{ opacity:.7; }
+  100%{ transform:translateY(-46px); opacity:0; }
+}
+@keyframes drip{ 0%{ transform:translateY(0); } 100%{ transform:translateY(200%); } }
+</style>
+</head>
+
+<body>
+  <div class="field" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TOUCHÉ by Hari Dzhinov — начало">
+      <span class="brand__name">TOUCHÉ</span>
+      <span class="brand__sub">by Hari Dzhinov</span>
+    </a>
+    <nav class="nav" aria-label="Основна навигация">
+      <a href="#" aria-current="page">Начало</a>
+      <a href="#">За салона</a>
+      <a href="#">Философия</a>
+      <a href="#">Контакти</a>
+    </nav>
+    <button class="btn" type="button">Запази час <span class="btn__dot" aria-hidden="true"></span></button>
+  </header>
+
+  <main>
+    <section class="experience" aria-label="TOUCHÉ — вход в ателието">
+      <div class="stage">
+        <div class="scene">
+
+          <div class="ambient" aria-hidden="true"></div>
+
+          <!-- interior revealed during the walk-through -->
+          <div class="beyond" aria-hidden="true">
+            <div class="beyond__room"></div>
+            <div class="beyond__green"></div>
+            <div class="beyond__window"></div>
+            <div class="beyond__floor"></div>
+          </div>
+
+          <!-- floor reflection -->
+          <div class="floor" aria-hidden="true">
+            <div class="floor__g"></div>
+            <div class="floor__g"></div>
+          </div>
+
+          <!-- the two illuminated mirrors -->
+          <div class="mirrors" aria-hidden="true">
+            <div class="mirror mirror--l">
+              <div class="mirror__inner">
+                <div class="glass">
+                  <span class="g-arch"></span>
+                  <span class="g-led"></span>
+                  <span class="g-led g-led2"></span>
+                  <span class="g-green"></span>
+                  <span class="g-window"></span>
+                  <span class="g-console"></span>
+                  <span class="g-plant"></span>
+                  <span class="g-floor"></span>
+                </div>
+                <div class="sheen"></div>
+                <div class="rim"></div>
+              </div>
+            </div>
+
+            <div class="mirror mirror--r">
+              <div class="mirror__inner">
+                <div class="glass">
+                  <span class="g-arch"></span>
+                  <span class="g-led"></span>
+                  <span class="g-led g-led2"></span>
+                  <span class="g-green"></span>
+                  <span class="g-window"></span>
+                  <span class="g-console"></span>
+                  <span class="g-plant"></span>
+                  <span class="g-floor"></span>
+                </div>
+                <div class="sheen"></div>
+                <div class="rim"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- rotating seal -->
+          <div class="seal" aria-hidden="true">
+            <svg class="seal__svg" viewBox="0 0 200 200">
+              <defs>
+                <path id="sealPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+              </defs>
+              <text class="seal__text">
+                <textPath href="#sealPath" startOffset="0">TOUCHÉ · BY HARI DZHINOV · TOUCHÉ · BY HARI DZHINOV · </textPath>
+              </text>
+            </svg>
+            <span class="seal__mark">T</span>
+          </div>
+
+        </div>
+
+        <!-- editorial overlay -->
+        <div class="overlay">
+         
+
+       
+          <div class="headline">
+            
+            <p class="reveal" style="--d:1.05s">Луксозни женски прически и подстрижки в Лозенец</p>
+          </div>
+
+    
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- arrival inside the salon -->
+  <div class="threshold" aria-hidden="true">
+    <div class="threshold__in">
+      <span class="threshold__eyebrow">Вие влязохте в</span>
+      <span class="threshold__mark">TOUCHÉ</span>
+      <span class="threshold__sub">Луксозно ателие за коса · Лозенец</span>
+      <button class="btn" type="button">Запази час <span class="btn__dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- intro reveal ---- */
+  window.addEventListener("load", function(){
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ document.body.classList.add("is-loaded"); });
+    });
+  });
+  // fallback if load is slow
+  setTimeout(function(){ document.body.classList.add("is-loaded"); }, 400);
+
+  /* ---- seed dust motes inside the mirrors ---- */
+  document.querySelectorAll(".glass").forEach(function(g){
+    for(var i=0;i<7;i++){
+      var m=document.createElement("span");
+      m.className="mote";
+      m.style.left=(12+Math.random()*76)+"%";
+      m.style.top=(30+Math.random()*55)+"%";
+      m.style.animationDuration=(6+Math.random()*6)+"s";
+      m.style.animationDelay=(-Math.random()*8)+"s";
+      g.appendChild(m);
+    }
+  });
+
+  if(reduce) return; // stop here: static, elegant, no scroll camera
+
+  /* ---- helpers ---- */
+  function clamp01(x){ return x<0?0:(x>1?1:x); }
+  function range(p,a,b){ return clamp01((p-a)/(b-a)); }
+  function smooth(t){ return t*t*(3-2*t); }
+  function lerp(a,b,n){ return a+(b-a)*n; }
+
+  /* ---- scroll camera ---- */
+  var experience = document.querySelector(".experience");
+  var threshold  = document.querySelector(".threshold");
+  var glow       = document.querySelector(".cursor-glow");
+  var targetP = 0, p = 0;
+  var cgx = innerWidth/2, cgy = innerHeight*0.4, tx = cgx, ty = cgy;
+  var pmx = 0, pmy = 0, tmx = 0, tmy = 0;
+
+  function readScroll(){
+    var rect = experience.getBoundingClientRect();
+    var total = experience.offsetHeight - window.innerHeight;
+    targetP = clamp01(-rect.top / total);
+  }
+
+  function applyCamera(v){
+    var s = smooth(v);
+    root.style.setProperty("--zoom",        (1 + s*1.45).toFixed(4));
+    root.style.setProperty("--spread01",    smooth(range(v,0.08,0.96)).toFixed(4));
+    root.style.setProperty("--glowP",       smooth(range(v,0,0.7)).toFixed(4));
+    root.style.setProperty("--uiOp",        (1 - range(v,0.02,0.34)).toFixed(4));
+    root.style.setProperty("--uiY",         (range(v,0,0.34)*-18).toFixed(2)+"px");
+    root.style.setProperty("--beyondOp",    smooth(range(v,0.42,0.86)).toFixed(4));
+    root.style.setProperty("--beyondScale", (0.7 + smooth(range(v,0.4,1))*0.55).toFixed(4));
+    root.style.setProperty("--mirrorOp",    (1 - range(v,0.74,0.99)).toFixed(4));
+    var thr = smooth(range(v,0.82,1));
+    root.style.setProperty("--thrOp", thr.toFixed(4));
+    root.style.setProperty("--thrY", ((1-thr)*26).toFixed(2)+"px");
+    threshold.classList.toggle("is-live", thr>0.5);
+  }
+
+  /* one continuous loop drives camera + cursor + parallax — never stalls */
+  function frame(){
+    p   = lerp(p,   targetP, 0.12);
+    applyCamera(p);
+    cgx = lerp(cgx, tx,  0.14); cgy = lerp(cgy, ty,  0.14);
+    pmx = lerp(pmx, tmx, 0.06); pmy = lerp(pmy, tmy, 0.06);
+    if(glow){
+      glow.style.setProperty("--cgx", cgx.toFixed(1)+"px");
+      glow.style.setProperty("--cgy", cgy.toFixed(1)+"px");
+    }
+    root.style.setProperty("--mx", pmx.toFixed(4));
+    root.style.setProperty("--my", pmy.toFixed(4));
+    rafId = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("scroll", readScroll, {passive:true});
+  window.addEventListener("resize", readScroll);
+  readScroll();
+
+  /* pause the continuous loop when the tab is hidden — no need to burn cycles on an invisible scene */
+  var rafId = requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ cancelAnimationFrame(rafId); }
+    else { rafId = requestAnimationFrame(frame); }
+  });
+
+  /* ---- cursor glow + mouse parallax targets ---- */
+  window.addEventListener("pointermove", function(e){
+    if(e.pointerType === "touch") return;
+    tx = e.clientX; ty = e.clientY;
+    tmx = (e.clientX/innerWidth  - 0.5)*2;
+    tmy = (e.clientY/innerHeight - 0.5)*2;
+    if(glow) glow.style.opacity = 1;
+  });
+  window.addEventListener("pointerleave", function(){ if(glow) glow.style.opacity = 0; });
+
+  /* ---- magnetic buttons ---- */
+  document.querySelectorAll(".btn").forEach(function(btn){
+    btn.addEventListener("pointermove", function(e){
+      if(e.pointerType === "touch") return;
+      var r = btn.getBoundingClientRect();
+      var dx = (e.clientX - (r.left+r.width/2)) * 0.25;
+      var dy = (e.clientY - (r.top+r.height/2)) * 0.35;
+      btn.style.transform = "translate("+dx+"px,"+dy+"px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+  });
+})();
+</script>
+</body>
+</html>
